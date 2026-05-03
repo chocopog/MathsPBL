@@ -22,7 +22,7 @@ const initAudioAndWorklet = async () => {
   }
   if (!workletLoaded) {
     try {
-      await audioCtx.audioWorklet.addModule('/string-worklet.js');
+      await audioCtx.audioWorklet.addModule(import.meta.env.BASE_URL + 'string-worklet.js');
       workletLoaded = true;
     } catch (e) {
       console.error("Failed to load audio worklet", e);
