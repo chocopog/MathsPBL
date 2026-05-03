@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { MathDisplay } from './MathDisplay';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { VirtualGuitar } from './VirtualGuitar';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,6 +20,30 @@ export const Section6Applications = () => {
         }
       }
     );
+    gsap.fromTo("#guitar-lab",
+      { opacity: 0, x: -60 },
+      {
+        opacity: 1, x: 0,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: "#guitar-lab",
+          start: "top bottom+=80px"
+        }
+      }
+    );
+    gsap.fromTo(".guitar-chord-row",
+      { opacity: 0, y: 30 },
+      {
+        opacity: 1, y: 0,
+        duration: 0.8,
+        delay: 0.3,
+        scrollTrigger: {
+          trigger: "#guitar-lab",
+          start: "top bottom+=80px"
+        }
+      }
+    );
   }, []);
 
   return (
@@ -32,9 +57,8 @@ export const Section6Applications = () => {
           <div className="card app-card">
             <h3>🎸 Musical Instruments</h3>
             <MathDisplay block math="f_1 = \frac{1}{2L}\sqrt{\frac{T}{\mu}}" />
-            <SimGuitar />
-            <p style={{ fontSize: '0.9rem', marginTop: '1rem', fontStyle: 'italic' }}>
-              Guitar A string: T = 71 N, μ = 4.6×10⁻³ kg/m, L = 0.65 m → f = 110 Hz. Bass strings are wound with copper to increase μ (lowering frequency) without losing tension.
+            <p style={{ fontSize: '0.9rem', marginTop: '0.5rem', fontStyle: 'italic' }}>
+              Every string's pitch is derived live from the wave equation using real acoustic guitar parameters (L = 0.648 m).
             </p>
           </div>
 
@@ -96,29 +120,18 @@ export const Section6Applications = () => {
             "The vibrating string was one of the key conceptual precursors to quantum mechanics — the quantisation of energy levels arises for exactly the same reason as the harmonic series."
           </p>
         </div>
+
+        {/* Full-width Virtual Guitar Lab */}
+        <div className="card app-card" style={{ marginTop: '2rem', width: '100%' }}>
+          <VirtualGuitar />
+        </div>
+
       </div>
     </section>
   );
 };
 
 // Mini-simulations
-const SimGuitar = () => {
-  return (
-    <div style={{ height: '150px', background: '#050810', borderRadius: '8px', display: 'flex', flexDirection: 'column', justifyContent: 'center', position: 'relative' }}>
-      {[...Array(6)].map((_, i) => (
-        <div key={i} style={{ height: `${1 + i*0.5}px`, background: 'rgba(255,255,255,0.6)', margin: '8px 0', cursor: 'pointer', transition: 'all 0.1s' }}
-          onPointerEnter={(e) => {
-            const target = e.target as HTMLElement;
-            target.style.transform = 'scaleY(5)';
-            target.style.background = 'var(--accent-gold)';
-            setTimeout(() => { target.style.transform = 'scaleY(1)'; target.style.background = 'rgba(255,255,255,0.6)'; }, 150);
-          }}
-        />
-      ))}
-      <div style={{ position: 'absolute', right: '10px', bottom: '10px', fontSize: '0.8rem', opacity: 0.5 }}>Hover to pluck</div>
-    </div>
-  );
-};
 
 const SimSeismic = () => {
   return (
